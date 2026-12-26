@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Lista mea — To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="card" aria-label="Aplicație To-Do List">
+      <header class="card-header">
+        <div class="title-group">
+          <h1 class="app-title" id="page-title">Lista mea</h1>
+          <p class="app-subtitle" id="task-counter" aria-live="polite">0 taskuri rămase</p>
+        </div>
+
+        <div class="settings-wrapper">
+          <button
+            type="button"
+            id="settings-toggle"
+            class="icon-btn"
+            aria-label="Deschide setările"
+            aria-expanded="false"
+            aria-controls="settings-panel"
+            title="Setări"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74-.02-1.25.4-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <section
+            id="settings-panel"
+            class="settings-panel"
+            aria-label="Setări aplicație"
+            hidden
+          >
+            <div class="settings-header">
+              <h2 class="settings-title">Setări</h2>
+              <button
+                type="button"
+                id="settings-close"
+                class="settings-close-btn"
+                aria-label="Închide setările"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <fieldset class="theme-fieldset">
+              <legend class="theme-legend">Temă vizuală</legend>
+              <div class="theme-options">
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="light" id="theme-light" class="sr-only">
+                  <span class="theme-option-card">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <line x1="12" y1="2" x2="12" y2="4"></line>
+                      <line x1="12" y1="20" x2="12" y2="22"></line>
+                      <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                      <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                      <line x1="2" y1="12" x2="4" y2="12"></line>
+                      <line x1="20" y1="12" x2="22" y2="12"></line>
+                      <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+                      <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+                    </svg>
+                    <span>Light</span>
+                  </span>
+                </label>
+
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="dark" id="theme-dark" class="sr-only">
+                  <span class="theme-option-card">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span>Dark</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+        </div>
+      </header>
+
+      <!-- Pagina 1: Taskuri -->
+      <div id="tasks-page" class="page-view">
+        <form id="task-form" class="task-form" novalidate>
+          <label for="task-input" class="sr-only">Adaugă un task nou</label>
+          <div class="input-row">
+            <input
+              type="text"
+              id="task-input"
+              class="task-input"
+              placeholder="Scrie un task nou..."
+              autocomplete="off"
+              maxlength="200"
+            >
+            <button type="submit" class="add-btn">Adaugă</button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+
+        <section class="toolbar" aria-label="Filtre taskuri">
+          <div class="filters" role="group" aria-label="Filtrează după stare">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Toate</button>
+            <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Terminate</button>
+            <button type="button" class="filter-btn" data-filter="failed" aria-pressed="false">Nereușite</button>
+          </div>
+        </section>
+
+        <section class="list-section" aria-label="Lista de taskuri">
+          <ul id="task-list" class="task-list"></ul>
+          <div id="empty-state" class="empty-state" hidden>
+            <p id="empty-title" class="empty-title">Nu ai niciun task încă</p>
+            <p id="empty-description" class="empty-description">Adaugă primul tău task mai sus ca să începi.</p>
+          </div>
+        </section>
+
+        <footer class="card-footer" id="card-footer" hidden>
+          <span id="completed-summary" class="completed-summary"></span>
+          <div class="footer-actions">
+            <button type="button" id="clear-failed-btn" class="clear-btn" hidden>Șterge nereușite</button>
+            <button type="button" id="clear-completed-btn" class="clear-btn" hidden>Șterge terminate</button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Pagina 2: Progres / Statistici -->
+      <div id="stats-page" class="page-view" hidden>
+        <section class="stats-hero" aria-label="Procentaj taskuri terminate">
+          <div class="progress-ring-wrapper">
+            <svg class="progress-ring" width="168" height="168" viewBox="0 0 168 168" aria-hidden="true">
+              <circle class="progress-ring-track" cx="84" cy="84" r="68"></circle>
+              <circle id="progress-ring-fill" class="progress-ring-fill" cx="84" cy="84" r="68"></circle>
+            </svg>
+            <div class="progress-ring-center">
+              <span id="stats-percent" class="stats-percent">0%</span>
+              <span class="stats-percent-label">terminate</span>
+            </div>
+          </div>
+
+          <p id="stats-message" class="stats-message">Adaugă câteva taskuri ca să vezi progresul tău aici.</p>
+          <p id="stats-ratio" class="stats-ratio">0 din 0 taskuri terminate</p>
+        </section>
+
+        <div class="distribution-block" aria-label="Distribuția taskurilor">
+          <div class="distribution-bar" role="img" id="distribution-bar" aria-label="Distribuția taskurilor: 0 terminate, 0 nereușite, 0 active">
+            <span id="dist-completed" class="dist-segment dist-completed"></span>
+            <span id="dist-failed" class="dist-segment dist-failed"></span>
+            <span id="dist-active" class="dist-segment dist-active"></span>
+          </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Detalii pe categorii">
+          <div class="stat-card">
+            <span class="stat-dot stat-dot-total" aria-hidden="true"></span>
+            <span class="stat-label">Total</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-dot stat-dot-completed" aria-hidden="true"></span>
+            <span class="stat-label">Terminate</span>
+            <strong id="stat-completed" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-dot stat-dot-failed" aria-hidden="true"></span>
+            <span class="stat-label">Nereușite</span>
+            <strong id="stat-failed" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-dot stat-dot-active" aria-hidden="true"></span>
+            <span class="stat-label">Active</span>
+            <strong id="stat-active" class="stat-value">0</strong>
+          </div>
+        </section>
+
+        <div id="stats-empty-action" class="stats-empty-action" hidden>
+          <button type="button" id="go-to-tasks-btn" class="add-btn">Mergi la taskuri</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bara de navigare inferioară (2 pagini) -->
+  <nav class="bottom-nav" aria-label="Navigare principală">
+    <div class="bottom-nav-inner">
+      <button
+        type="button"
+        class="nav-btn is-active"
+        data-page="tasks"
+        aria-current="page"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>Taskuri</span>
+      </button>
+
+      <button
+        type="button"
+        class="nav-btn"
+        data-page="stats"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>Progres</span>
+      </button>
+    </div>
+  </nav>
+</body>
+</html>
